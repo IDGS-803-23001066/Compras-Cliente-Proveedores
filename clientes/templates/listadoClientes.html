@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block header %}Clientes{% endblock %}
+{% block subheader %}Gestión de clientes{% endblock %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <!-- BUSCADOR -->
+    
+       <input type="text" id="buscador" class="form-control mb-3" placeholder="Buscar por nombre o teléfono..." oninput="filtrarClientes()">
+
+        
+
+    <a href="/clientes/nuevo" class="btn btn-success mb-3">+ Nuevo Cliente</a>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in clientes %}
+            <tr>
+                <td>{{ c.nombre }}</td>
+                <td>{{ c.telefono }}</td>
+                <td>
+                    <a href="/clientes/detalles?id={{ c.idPersona }}" class="btn btn-info btn-sm">Ver</a>
+                    <a href="/clientes/modificar?id={{ c.idPersona }}" class="btn btn-primary btn-sm">Editar</a>
+                    <a href="/clientes/eliminar?id={{ c.idPersona }}" class="btn btn-danger btn-sm btn-eliminar">Eliminar</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+function filtrarClientes(){
+
+let input = document.getElementById("buscador").value.toLowerCase()
+let filas = document.querySelectorAll("table tbody tr")
+
+filas.forEach(fila => {
+
+let nombre = fila.children[0].innerText.toLowerCase()
+let telefono = fila.children[1].innerText.toLowerCase()
+
+if(nombre.includes(input) || telefono.includes(input)){
+    fila.style.display = ""
+}else{
+    fila.style.display = "none"
+}
+
+})
+
+}
+
+</script>
+
+{% endblock %}

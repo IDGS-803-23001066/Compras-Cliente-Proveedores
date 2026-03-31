@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block title %}Nuevo Proveedor{% endblock %}
+{% block header %}Nuevo Proveedor{% endblock %}
+{% block subheader %}Registro{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card">
+
+<h5 class="fw-bold mb-3">Nuevo Proveedor</h5>
+
+{% if form.errors %}
+<div class="alert alert-danger">Corrige errores</div>
+{% endif %}
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<div class="mb-3">
+<label>Nombre</label>
+{{ form.nombre(class="form-control") }}
+</div>
+
+<div class="mb-3">
+<label>Teléfono</label>
+{{ form.telefono(class="form-control") }}
+</div>
+
+<div class="mb-3">
+<label>Dirección</label>
+{{ form.direccion(class="form-control") }}
+</div>
+
+<div class="text-end">
+<a href="{{ url_for('proveedores.listado') }}" class="btn btn-light">Cancelar</a>
+<button id="btnGuardar" class="btn btn-warning text-white">Guardar</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

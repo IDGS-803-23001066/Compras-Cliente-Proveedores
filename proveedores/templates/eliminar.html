@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block title %}Eliminar Proveedor{% endblock %}
+{% block header %}Eliminar Proveedor{% endblock %}
+{% block subheader %}Acción irreversible{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card text-center">
+
+<h5 class="fw-bold text-danger mb-3">
+<i class="bi bi-exclamation-triangle"></i> Eliminar Proveedor
+</h5>
+
+<p>
+¿Seguro que deseas eliminar a <br>
+<strong>{{ form.nombre.data }}</strong>?
+</p>
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{{ form.idProveedor }}
+
+<div class="d-flex justify-content-center gap-2 mt-3">
+
+<a href="{{ url_for('proveedores.listado') }}" class="btn btn-light">
+Cancelar
+</a>
+
+<button id="btnGuardar" class="btn btn-danger">
+Eliminar
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'layout.html' %}
+
+{% block title %}Compras{% endblock %}
+{% block header %}Compras{% endblock %}
+{% block subheader %}Gestión de compras{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<input type="text" id="buscador" class="form-control w-50" placeholder="Buscar..." oninput="filtrarTabla()">
+
+<a href="{{ url_for('compras.nueva_compra') }}" class="btn btn-warning text-white">
+Nueva Compra
+</a>
+
+</div>
+
+<div class="card p-3">
+
+<table class="table text-center" id="tabla">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Proveedor</th>
+<th>Fecha</th>
+<th>Total</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+{% for c in compras %}
+<tr>
+<td>{{ c.idCompra }}</td>
+<td>{{ c.proveedor.nombre }}</td>
+<td>{{ c.fecha.strftime('%d/%m/%Y') }}</td>
+<td class="fw-bold text-success">$ {{ "%.2f"|format(c.total) }}</td>
+<td>
+<button class="btn btn-sm btn-outline-primary"onclick="verDetalle({{ c.idCompra }})">
+<i class="bi bi-eye"></i>
+</button>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalDetalle">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Detalle</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<table class="table text-center">
+<thead>
+<tr>
+<th>Insumo</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody id="detalleBody"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+function verDetalle(id){
+fetch(`/compras/detalle/${id}`)
+.then(r=>r.json())
+.then(data=>{
+let body=document.getElementById("detalleBody")
+body.innerHTML=""
+let total=0
+
+data.forEach(d=>{
+total+=d.subtotal
+body.innerHTML+=`
+<tr>
+<td>${d.insumo}</td>
+<td>${d.cantidad}</td>
+<td>$ ${d.precio}</td>
+<td>$ ${d.subtotal.toFixed(2)}</td>
+</tr>`
+})
+
+body.innerHTML+=`
+<tr>
+<td colspan="3"><b>TOTAL</b></td>
+<td><b>$ ${total.toFixed(2)}</b></td>
+</tr>`
+
+new bootstrap.Modal(document.getElementById('modalDetalle')).show()
+})
+}
+
+
+
+function filtrarTabla(){
+
+let input = document.getElementById("buscador").value.toLowerCase()
+let filas = document.querySelectorAll("#tabla tbody tr")
+
+filas.forEach(fila => {
+
+let texto = fila.innerText.toLowerCase()
+
+if(texto.includes(input)){
+    fila.style.display = ""
+}else{
+    fila.style.display = "none"
+}
+
+})
+
+}
+
+
+
+</script>
+
+{% endblock %}

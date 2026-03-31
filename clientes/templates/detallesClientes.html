@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block header %}Detalle del Cliente{% endblock %}
+{% block subheader %}Información e historial{% endblock %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <h4 class="mb-3">{{ cliente.nombre }}</h4>
+
+    <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+    <p><strong>Dirección:</strong> {{ cliente.direccion }}</p>
+
+    <hr>
+
+    <h5>Historial de compras</h5>
+
+    <table class="table table-hover mt-3">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2" class="text-center">Sin compras registradas</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/clientes" class="btn btn-secondary mt-3">Volver</a>
+
+</div>
+
+{% endblock %}

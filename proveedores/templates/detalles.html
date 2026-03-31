@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block title %}Detalle Proveedor{% endblock %}
+{% block header %}Detalle del Proveedor{% endblock %}
+{% block subheader %}Información completa{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card">
+
+<h5 class="fw-bold mb-4">Información del Proveedor</h5>
+
+<div class="mb-3">
+<label class="text-muted">Nombre</label>
+<div class="fw-semibold fs-5">{{ nombre }}</div>
+</div>
+
+<div class="mb-3">
+<label class="text-muted">Teléfono</label>
+<div>{{ telefono }}</div>
+</div>
+
+<div class="mb-3">
+<label class="text-muted">Dirección</label>
+<div>{{ direccion }}</div>
+</div>
+
+<div class="text-end">
+<a href="{{ url_for('proveedores.listado') }}" class="btn btn-secondary">
+Volver
+</a>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block header %}Nuevo Cliente{% endblock %}
+{% block subheader %}Registrar cliente{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+    <div class="form-card">
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="mb-3">
+                <label>Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Teléfono</label>
+                <input type="text" name="telefono" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Dirección</label>
+                <input type="text" name="direccion" class="form-control">
+            </div>
+
+            <button id="btnGuardar" class="btn btn-warning w-100">Guardar</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

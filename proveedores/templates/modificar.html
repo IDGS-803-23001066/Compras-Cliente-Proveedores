@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+
+{% block title %}Editar Proveedor{% endblock %}
+{% block header %}Editar Proveedor{% endblock %}
+{% block subheader %}Actualiza la información{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card">
+
+<h5 class="fw-bold mb-3">Editar Proveedor</h5>
+
+{% if form.errors %}
+<div class="alert alert-danger">Corrige los errores</div>
+{% endif %}
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{{ form.idProveedor }}
+
+<!-- Nombre -->
+<div class="mb-3">
+<label class="fw-semibold">Nombre</label>
+{{ form.nombre(class="form-control") }}
+</div>
+
+<!-- Teléfono -->
+<div class="mb-3">
+<label class="fw-semibold">Teléfono</label>
+{{ form.telefono(class="form-control") }}
+</div>
+
+<!-- Dirección -->
+<div class="mb-3">
+<label class="fw-semibold">Dirección</label>
+{{ form.direccion(class="form-control") }}
+</div>
+
+<!-- ESTADO -->
+<div class="mb-3">
+<label class="fw-semibold">Estado</label>
+
+<select name="estado" class="form-select">
+    <option value="activo" {% if form.estado.data == 'activo' %}selected{% endif %}>Activo</option>
+    <option value="inactivo" {% if form.estado.data == 'inactivo' %}selected{% endif %}>Inactivo</option>
+</select>
+
+</div>
+
+<div class="text-end">
+<a href="{{ url_for('proveedores.listado') }}" class="btn btn-light">Cancelar</a>
+<button id="btnGuardar" class="btn btn-warning text-white">Actualizar</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

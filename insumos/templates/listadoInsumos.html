@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+
+{% block title %}Inventario{% endblock %}
+
+{% block header %}Inventario de Insumos{% endblock %}
+{% block subheader %}Control de stock y existencias{% endblock %}
+
+{% block content %}
+
+<style>
+.low-stock{
+    background:#fff3cd;
+}
+
+.danger-stock{
+    background:#f8d7da;
+}
+</style>
+
+<div class="card p-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h5 class="mb-0">📦 Insumos</h5>
+
+        <a href="{{ url_for('insumos.agregar') }}" class="btn btn-warning text-white">
+            + Nuevo Insumo
+        </a>
+    </div>
+
+    <!-- BUSCADOR -->
+    <input type="text" id="search" class="form-control mb-3" placeholder="Buscar insumo...">
+
+    <!-- TABLA -->
+    <div class="table-responsive">
+        <table class="table table-hover text-center" id="tabla">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Unidad</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for i in insumos %}
+
+            <tr class="
+            {% if i.stock <= 5 %}danger-stock
+            {% elif i.stock <= 10 %}low-stock
+            {% endif %}
+            ">
+                <td>{{ i.nombre }}</td>
+                <td>{{ i.unidadMinima }}</td>
+                <td>
+                    <strong>{{ i.stock }}</strong>
+                </td>
+
+                <td>
+                    {% if i.estado == 'activo' %}
+                        <span class="badge bg-success">Activo</span>
+                    {% else %}
+                        <span class="badge bg-danger">Inactivo</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('insumos.modificar', id=i.idInsumo) }}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+
+                    <a href="{{ url_for('insumos.eliminar', id=i.idInsumo) }}" class="btn btn-sm btn-danger btn-eliminar">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- 🔍 BUSCADOR JS -->
+<script>
+document.getElementById("search").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#tabla tbody tr");
+
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}

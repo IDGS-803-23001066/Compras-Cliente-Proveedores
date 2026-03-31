@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+
+{% block title %}Proveedores{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold">
+            <i class="bi bi-truck text-warning"></i> Proveedores
+        </h3>
+        <small class="text-muted">Gestión completa del sistema</small>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('compras.proveedor_insumo') }}" class="btn btn-outline-dark shadow">
+            <i class="bi bi-link-45deg"></i> Asignar Insumos
+        </a>
+
+        <a href="{{ url_for('proveedores.agregar') }}" class="btn btn-warning text-white shadow">
+            <i class="bi bi-plus-circle"></i> Nuevo
+        </a>
+    </div>
+</div>
+
+<!-- 🔥 BUSCADOR + FILTRO -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <input type="text" id="buscador" class="form-control w-50" placeholder="Buscar proveedor...">
+
+    <div class="d-flex gap-2">
+
+        <!-- 🔥 FILTRO -->
+        <select class="form-select" onchange="filtrar(this.value)">
+    <option value="">Todos</option>
+    <option value="activo" {{ 'selected' if request.args.get('estado') == 'activo' else '' }}>Activos</option>
+    <option value="inactivo" {{ 'selected' if request.args.get('estado') == 'inactivo' else '' }}>Inactivos</option>
+</select>
+
+        <span class="badge bg-dark fs-6">
+            Total: {{ proveedores|length }}
+        </span>
+
+    </div>
+
+</div>
+
+<!-- TABLA -->
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <table class="table table-hover align-middle" id="tabla">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in proveedores %}
+                <tr>
+                    <td class="fw-semibold">{{ p.nombre }}</td>
+                    <td>{{ p.telefono }}</td>
+                    <td>{{ p.direccion }}</td>
+
+                    <td>
+                        <span class="badge {% if p.estado == 'activo' %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ p.estado }}
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a href="{{ url_for('proveedores.detalles', id=p.idProveedor) }}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ url_for('proveedores.modificar', id=p.idProveedor) }}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% if p.estado == 'inactivo' %}
+                        <a href="{{ url_for('proveedores.eliminar', id=p.idProveedor) }}" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<!-- 🔥 SCRIPT -->
+<script>
+
+// 🔍 BUSCADOR
+document.getElementById("buscador").addEventListener("keyup", function() {
+    let filtro = this.value.toLowerCase()
+    let filas = document.querySelectorAll("#tabla tbody tr")
+
+    filas.forEach(fila => {
+        let texto = fila.innerText.toLowerCase()
+        fila.style.display = texto.includes(filtro) ? "" : "none"
+    })
+})
+
+// 🔥 FILTRO POR ESTADO (BACKEND)
+function filtrar(estado){
+    let url = "/proveedores"
+
+    if(estado){
+        url += "?estado=" + estado
+    }
+
+    window.location.href = url
+}
+
+</script>
+
+{% endblock %}

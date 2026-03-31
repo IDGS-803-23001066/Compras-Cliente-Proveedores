@@ -1,0 +1,139 @@
+{% extends 'layout.html' %}
+
+{% block title %}Asignar Insumos{% endblock %}
+{% block header %}Asignar Insumos a Proveedor{% endblock %}
+{% block subheader %}Asignación múltiple{% endblock %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<!-- 🔽 PROVEEDOR -->
+<div class="mb-4">
+<label class="fw-semibold">Proveedor *</label>
+
+<select name="proveedor" class="form-select" required>
+<option value="">Seleccionar proveedor</option>
+
+{% for p in proveedores %}
+<option value="{{ p.idProveedor }}">{{ p.nombre }}</option>
+{% endfor %}
+
+</select>
+</div>
+
+<!-- 🔽 TABLA -->
+<div class="table-responsive">
+
+<table class="table table-hover text-center align-middle" id="tabla">
+
+<thead class="table-light">
+<tr>
+<th>Insumo</th>
+<th>Precio</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+<select name="insumo[]" class="form-select">
+<option value="">Seleccionar</option>
+
+{% for i in insumos %}
+<option value="{{ i.idInsumo }}">{{ i.nombre }}</option>
+{% endfor %}
+
+</select>
+</td>
+
+<td>
+<input type="number" step="0.01" name="precio[]" class="form-control" placeholder="0.00">
+</td>
+
+<td>
+<button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+<i class="bi bi-x"></i>
+</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- 🔽 BOTONES -->
+<div class="d-flex justify-content-between mt-3">
+
+<button type="button" class="btn btn-outline-success" onclick="agregarFila()">
+<i class="bi bi-plus-circle"></i> Agregar fila
+</button>
+
+<div>
+<a href="{{ url_for('proveedores.listado') }}" class="btn btn-light">
+Cancelar
+</a>
+
+<button id="btnGuardar" class="btn btn-warning text-white">
+Guardar
+</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- 🔥 SCRIPT -->
+<script>
+
+// 🔥 AGREGAR FILA
+function agregarFila(){
+
+let fila = `
+<tr>
+
+<td>
+<select name="insumo[]" class="form-select">
+<option value="">Seleccionar</option>
+{% for i in insumos %}
+<option value="{{ i.idInsumo }}">{{ i.nombre }}</option>
+{% endfor %}
+</select>
+</td>
+
+<td>
+<input type="number" step="0.01" name="precio[]" class="form-control" placeholder="0.00">
+</td>
+
+<td>
+<button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+<i class="bi bi-x"></i>
+</button>
+</td>
+
+</tr>
+`
+
+document.querySelector("#tabla tbody").insertAdjacentHTML("beforeend", fila)
+
+}
+
+// 🔥 ELIMINAR FILA
+function eliminarFila(btn){
+btn.closest("tr").remove()
+}
+
+</script>
+
+{% endblock %}

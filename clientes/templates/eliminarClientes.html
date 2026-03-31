@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block header %}Eliminar Cliente{% endblock %}
+{% block subheader %}Confirmación{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+    <div class="form-card text-center">
+
+        <form method="POST">
+
+            <input type="hidden" name="idPersona" value="{{ form.idPersona.data }}">
+
+            <h5 class="mb-3">¿Eliminar este cliente?</h5>
+
+            <p><strong>{{ form.nombre.data }}</strong></p>
+            <p>{{ form.telefono.data }}</p>
+
+            <div class="d-flex gap-2 justify-content-center mt-4">
+                <button class="btn btn-danger">Eliminar</button>
+                <a href="/clientes" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

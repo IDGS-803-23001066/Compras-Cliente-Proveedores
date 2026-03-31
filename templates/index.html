@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block header %}🌮 Taquería Los Inges{% endblock %}
+{% block subheader %}Sistema de gestión y control{% endblock %}
+
+{% block content %}
+
+<style>
+.hero {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.card-hover {
+    transition: 0.3s;
+    border-radius: 15px;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+</style>
+
+<!-- 🔥 HERO -->
+<div class="hero mb-5">
+    <h1>🔥 Bienvenido a Taquería Los Inges</h1>
+    <p>Control total de compras, inventario y proveedores</p>
+</div>
+
+<!-- 🔥 CARDS -->
+<div class="row g-4">
+
+    <!-- COMPRAS -->
+    <div class="col-md-4">
+        <div class="card card-hover text-center p-4">
+            <i class="bi bi-cart-fill fs-1 text-warning"></i>
+            <h5 class="mt-3">Compras</h5>
+            <p>Registra y gestiona todas tus compras</p>
+            <a href="{{ url_for('compras.listado') }}" class="btn btn-warning text-white">
+                Ir a Compras
+            </a>
+        </div>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div class="col-md-4">
+        <div class="card card-hover text-center p-4">
+            <i class="bi bi-box-seam fs-1 text-success"></i>
+            <h5 class="mt-3">Inventario</h5>
+            <p>Controla el stock de tus insumos</p>
+            <a href="{{ url_for('insumos.listado') }}" class="btn btn-success">
+                Ver Inventario
+            </a>
+        </div>
+    </div>
+
+    <!-- PROVEEDORES -->
+    <div class="col-md-4">
+        <div class="card card-hover text-center p-4">
+            <i class="bi bi-truck fs-1 text-primary"></i>
+            <h5 class="mt-3">Proveedores</h5>
+            <p>Administra tus proveedores</p>
+            <a href="{{ url_for('proveedores.listado') }}" class="btn btn-primary">
+                Ver Proveedores
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🔥 EXTRA INFO -->
+<div class="card mt-5 p-4 text-center">
+    <h4>🚀 Sistema desarrollado para control eficiente</h4>
+    <p class="text-muted">
+        Maneja compras, inventario y proveedores en tiempo real con seguridad y precisión.
+    </p>
+</div>
+
+{% endblock %}

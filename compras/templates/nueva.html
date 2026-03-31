@@ -1,0 +1,261 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Nueva Compra{% endblock %}
+{% block header %}Nueva Compra{% endblock %}
+{% block subheader %}Registro de compras{% endblock %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<!-- 🔽 PROVEEDOR -->
+<div class="mb-4">
+<label class="fw-semibold">Proveedor *</label>
+
+<select name="proveedor" class="form-select" required onchange="cargarInsumosProveedor()">
+<option value="">Seleccionar proveedor</option>
+
+{% for p in proveedores %}
+<option value="{{ p.idProveedor }}">{{ p.nombre }}</option>
+{% endfor %}
+
+</select>
+</div>
+
+<!-- 🔽 TABLA -->
+<div class="table-responsive">
+
+<table class="table table-hover text-center align-middle" id="tabla">
+
+<thead class="table-light">
+<tr>
+<th>Insumo</th>
+<th>Unidad</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Subtotal</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+<select name="insumo[]" class="form-select" onchange="seleccionarInsumo(this)">
+<option value="">Seleccionar</option>
+</select>
+</td>
+
+<td class="unidad">-</td>
+
+<td>
+<input name="cantidad[]" type="number" step="0.01" min="0" class="form-control" oninput="validarNumero(this); calcularTotal()">
+</td>
+
+<td>
+<input name="precio[]" type="number" step="0.01" min="0" class="form-control" oninput="validarNumero(this); calcularTotal()">
+</td>
+
+<td class="subtotal fw-bold text-success">0.00</td>
+
+<td>
+<button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+<i class="bi bi-x"></i>
+</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- 🔽 BOTONES -->
+<div class="d-flex justify-content-between mt-3">
+
+<button type="button" class="btn btn-outline-success" onclick="agregarFila()">
+<i class="bi bi-plus-circle"></i> Agregar fila
+</button>
+
+<div class="fs-5 fw-bold">
+Total: $ <span id="total" class="text-success">0.00</span>
+</div>
+
+</div>
+
+<!-- 🔽 GUARDAR -->
+<div class="text-end mt-4">
+
+<a href="{{ url_for('compras.listado') }}" class="btn btn-light">
+Cancelar
+</a>
+
+<button id="btnGuardar" class="btn btn-warning text-white">
+Guardar Compra
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- 🔥 SCRIPT -->
+<script>
+
+let insumosProveedor = []
+
+// 🔥 CARGAR INSUMOS
+function cargarInsumosProveedor(){
+
+let proveedor = document.querySelector("[name='proveedor']").value
+if(!proveedor) return
+
+fetch(`/compras/insumos_proveedor?proveedor=${proveedor}`)
+.then(res => res.json())
+.then(data => {
+
+insumosProveedor = data
+
+document.querySelectorAll("#tabla tbody tr").forEach(fila => {
+
+let select = fila.querySelector("[name='insumo[]']")
+
+select.innerHTML = '<option value="">Seleccionar</option>'
+
+data.forEach(i=>{
+select.innerHTML += `<option value="${i.id}">${i.nombre}</option>`
+})
+
+fila.querySelector("[name='cantidad[]']").value = ""
+fila.querySelector("[name='precio[]']").value = ""
+fila.querySelector(".subtotal").innerText = "0.00"
+fila.querySelector(".unidad").innerText = "-"
+})
+
+calcularTotal()
+
+})
+}
+
+
+// 🔥 SELECCIONAR INSUMO
+function seleccionarInsumo(select){
+
+let fila = select.closest("tr")
+let proveedor = document.querySelector("[name='proveedor']").value
+let insumo = select.value
+
+if(!proveedor || !insumo) return
+
+// PRECIO
+fetch(`/compras/precio?proveedor=${proveedor}&insumo=${insumo}`)
+.then(res => res.json())
+.then(data=>{
+fila.querySelector("[name='precio[]']").value = data.precio
+calcularTotal()
+})
+
+// UNIDAD
+fetch(`/insumos/unidad?id=${insumo}`)
+.then(res => res.json())
+.then(data=>{
+fila.querySelector(".unidad").innerText = data.unidad
+})
+
+}
+
+
+// 🔥 AGREGAR FILA
+function agregarFila(){
+
+let filaHTML = `
+<tr>
+
+<td>
+<select name="insumo[]" class="form-select" onchange="seleccionarInsumo(this)">
+<option value="">Seleccionar</option>
+</select>
+</td>
+
+<td class="unidad">-</td>
+
+<td>
+<input name="cantidad[]" type="number" step="0.01" min="0" class="form-control" oninput="validarNumero(this); calcularTotal()">
+</td>
+
+<td>
+<input name="precio[]" type="number" step="0.01" min="0" class="form-control" oninput="validarNumero(this); calcularTotal()">
+</td>
+
+<td class="subtotal fw-bold text-success">0.00</td>
+
+<td>
+<button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+<i class="bi bi-x"></i>
+</button>
+</td>
+
+</tr>
+`
+
+let tbody = document.querySelector("#tabla tbody")
+tbody.insertAdjacentHTML("beforeend", filaHTML)
+
+// 🔥 SOLO llenar el select de la nueva fila
+let nuevaFila = tbody.lastElementChild
+let select = nuevaFila.querySelector("[name='insumo[]']")
+
+insumosProveedor.forEach(i=>{
+    select.innerHTML += `<option value="${i.id}">${i.nombre}</option>`
+})
+
+}
+
+
+// 🔥 ELIMINAR FILA
+function eliminarFila(btn){
+btn.closest("tr").remove()
+calcularTotal()
+}
+
+
+// 🔥 TOTAL
+function calcularTotal(){
+
+let total = 0
+
+document.querySelectorAll("#tabla tbody tr").forEach(fila=>{
+
+let c = parseFloat(fila.querySelector("[name='cantidad[]']").value) || 0
+let p = parseFloat(fila.querySelector("[name='precio[]']").value) || 0
+
+let sub = c * p
+
+fila.querySelector(".subtotal").innerText = sub.toFixed(2)
+
+total += sub
+
+})
+
+document.getElementById("total").innerText = total.toFixed(2)
+
+}
+
+function validarNumero(input){
+    if (input.value < 0) {
+        input.value = 0
+    }
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block header %}Editar Cliente{% endblock %}
+{% block subheader %}Modificar información{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+    <div class="form-card">
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="hidden" name="idPersona" value="{{ form.idPersona.data }}">
+
+            <div class="mb-3">
+                <label>Nombre</label>
+                <input type="text" name="nombre" class="form-control" value="{{ form.nombre.data }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Teléfono</label>
+                <input type="text" name="telefono" class="form-control" value="{{ form.telefono.data }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Dirección</label>
+                <input type="text" name="direccion" class="form-control" value="{{ form.direccion.data }}">
+            </div>
+
+            <button id="btnGuardar" class="btn btn-warning w-100">Actualizar</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
